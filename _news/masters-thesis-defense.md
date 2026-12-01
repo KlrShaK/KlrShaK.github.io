@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Successfully defended my Master's Thesis on **4D Spatial Understanding** at the PRS Lab, ETH Zurich! :mortar_board:
+Successfully defended my Master’s Thesis on **4D Spatial Understanding** at the PRS Lab, ETH Zurich! :mortar_board:
