@@ -10,7 +10,7 @@ portfolio: true
 
 Supervised by Dr. Christos Sakaridis, Vukasin Bozic, Danilo Dordevic, Dr. Nikola Popovic (INSAIT), Prof. Dr. Konrad Schindler and Prof. Dr. Davide Scaramuzza.
 
-<a href="{{ '/assets/portfolio/masters-thesis/thesis.pdf' | relative_url }}"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Read the full thesis (PDF)</a>
+<a href="{{ '/assets/portfolio/masters-thesis/thesis.pdf' | relative_url }}"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Read the full thesis (PDF)</a> · <a href="{{ '/assets/portfolio/masters-thesis/explainer.mp4' | relative_url }}"><i class="fa-solid fa-film" aria-hidden="true"></i> Watch the 3-minute explainer</a>
 
 ## The question
 
@@ -19,6 +19,9 @@ Vision-language models often struggle to say how something moved in 3D: whether 
 ## The approach
 
 The method separates physical measurement from spatial reasoning. A frozen vision-language model (Qwen3-VL-8B-Instruct) reads the question, picks the measurement it needs and names the subject. Frozen perception models then compute the measurement: SAM 3 for subject masks, Open-D4RT for 4D point tracks and camera poses, Orient Anything V2 for facing direction, plus numerical geometry for alignment and robust aggregation. Four high-level tools cover subject motion, camera motion, subject–camera distance change and relative viewpoint change. Each tool returns a report, and the model reasons over that report to choose its answer. No training is involved at any stage.
+
+<img src="{{ '/assets/portfolio/masters-thesis/architecture-diagram.png' | relative_url }}" alt="Architecture diagram: Qwen3-VL-8B selects a measurement tool, and SAM 3, Open-D4RT, Orient Anything V2 and numerical geometry return a measurement report" loading="lazy" data-zoomable style="width: 100%; height: auto;">
+<p><em>The reasoning model selects a measurement tool; the host runs its perception and geometry stages and returns a report (Fig. 3.1 of the thesis).</em></p>
 
 ## Results
 

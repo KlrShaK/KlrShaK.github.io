@@ -8,15 +8,18 @@
   featured: true
   detail_url: /portfolio/masters-thesis/
   media:
-    type: image
-    src: assets/portfolio/masters-thesis/architecture-diagram.png
-    alt: "Architecture diagram: Qwen3-VL-8B selects a measurement tool, and SAM 3, Open-D4RT, Orient Anything V2 and numerical geometry return a measurement report"
-    fit: contain
+    type: video
+    src: assets/portfolio/masters-thesis/explainer.mp4
+    poster: assets/portfolio/masters-thesis/poster.jpg
+    alt: "Thesis explainer video: how a frozen VLM answers 4D spatial questions by requesting physical measurements"
   technologies: [Qwen3-VL-8B, SAM 3, Open-D4RT, Orient Anything V2, PyTorch]
   links:
     - label: Thesis
       url: /assets/portfolio/masters-thesis/thesis.pdf
       icon: fa-regular fa-file-lines
+    - label: Explainer
+      url: /assets/portfolio/masters-thesis/explainer.mp4
+      icon: fa-solid fa-film
 
 - slug: langloc
   title: "LangLoc: Tell Me What You See"
