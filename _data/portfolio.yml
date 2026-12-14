@@ -1,3 +1,23 @@
+- slug: masters-thesis
+  title: "Reasoning through Measurement"
+  period: "Oct. 2026"
+  context: "Master’s thesis · ETH Zürich PRS Lab · UZH Robotics and Perception Group"
+  summary: "A training-free agent for 4D spatial understanding from uncalibrated video: a frozen VLM picks physical measurements, perception tools compute them, and the model reasons over the reports. State of the art on DSI-Bench among 8B backbones."
+  role: "Master’s thesis"
+  categories: [research, embodied-ai, computer-vision]
+  featured: true
+  detail_url: /portfolio/masters-thesis/
+  media:
+    type: image
+    src: assets/portfolio/masters-thesis/architecture-diagram.png
+    alt: "Architecture diagram: Qwen3-VL-8B selects a measurement tool, and SAM 3, Open-D4RT, Orient Anything V2 and numerical geometry return a measurement report"
+    fit: contain
+  technologies: [Qwen3-VL-8B, SAM 3, Open-D4RT, Orient Anything V2, PyTorch]
+  links:
+    - label: Thesis
+      url: /assets/portfolio/masters-thesis/thesis.pdf
+      icon: fa-regular fa-file-lines
+
 - slug: langloc
   title: "LangLoc: Tell Me What You See"
   period: "Jul. 2025 — Feb. 2026"
