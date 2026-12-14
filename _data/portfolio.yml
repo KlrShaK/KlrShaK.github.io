@@ -8,7 +8,7 @@
   featured: true
   detail_url: /portfolio/masters-thesis/
   media:
-    type: video
+    type: player
     src: assets/portfolio/masters-thesis/explainer.mp4
     poster: assets/portfolio/masters-thesis/poster.jpg
     alt: "Thesis explainer video: how a frozen VLM answers 4D spatial questions by requesting physical measurements"

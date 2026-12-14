@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const videos = Array.from(document.querySelectorAll(".portfolio-video"));
   const youtubeEmbeds = Array.from(document.querySelectorAll(".portfolio-youtube"));
   const mediaItems = videos.concat(youtubeEmbeds);
+  const players = Array.from(document.querySelectorAll(".portfolio-player"));
+  const isPlayerPlaying = () => players.some((player) => !player.paused && !player.ended);
   const mediaDialog = document.querySelector(".portfolio-media-dialog");
   const dialogVideo = mediaDialog ? mediaDialog.querySelector(".portfolio-media-dialog-video") : null;
   const dialogTitle = mediaDialog ? mediaDialog.querySelector("#portfolio-media-dialog-title") : null;
@@ -134,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const updateActiveMedia = () => {
     mediaUpdateFrame = null;
 
-    if (document.hidden || (mediaDialog && mediaDialog.open)) {
+    if (document.hidden || (mediaDialog && mediaDialog.open) || isPlayerPlaying()) {
       activateMedia(null);
       return;
     }
@@ -202,6 +204,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Full players are user-driven: playing one pauses the other players and the muted previews.
+  players.forEach((player) => {
+    player.addEventListener("play", () => {
+      players.forEach((other) => {
+        if (other !== player) other.pause();
+      });
+      scheduleMediaUpdate();
+    });
+    player.addEventListener("pause", scheduleMediaUpdate);
+    player.addEventListener("ended", scheduleMediaUpdate);
+  });
+
   document.querySelectorAll("[data-image-expand]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
       const image = trigger.parentElement.querySelector("img[data-zoomable]");
@@ -231,6 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!mediaDialog || !dialogVideo || !dialogTitle) return;
 
       activateMedia(null);
+      players.forEach((player) => player.pause());
       dialogTrigger = trigger;
       dialogTitle.textContent = trigger.dataset.mediaTitle || "Project video";
       dialogVideo.src = trigger.dataset.videoExpand;
@@ -299,6 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!visible) {
           item.querySelectorAll(".portfolio-video, .portfolio-youtube").forEach(pauseMedia);
+          item.querySelectorAll(".portfolio-player").forEach((player) => player.pause());
         }
       });
 

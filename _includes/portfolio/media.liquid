@@ -25,6 +25,18 @@
         </button>
         <span class="portfolio-motion-label"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i> Autoplays muted</span>
       </div>
+    {% elsif media.type == 'player' %}
+      {% comment %} Long-form video: native controls (seek bar, elapsed/total time, fullscreen), no autoplay. {% endcomment %}
+      <video
+        class="portfolio-player"
+        controls
+        playsinline
+        preload="metadata"
+        poster="{{ media.poster | relative_url }}"
+        aria-label="{{ media.alt }}"
+      >
+        <source src="{{ media.src | relative_url }}" type="video/mp4">
+      </video>
     {% elsif media.type == 'video' %}
       <video
         class="portfolio-video"
